@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🗣️ 9upper 吹水大王 — 團契破冰連線版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #FFFDF0;
+      --bg-pattern: radial-gradient(rgba(17, 17, 17, 0.08) 1.5px, transparent 1.5px);
+      --bg-surface: #FFFFFF;
+      --accent-yellow: #FFE500;
+      --accent-coral: #FF4D4D;
+      --accent-cobalt: #2563EB;
+      --accent-mint: #22C55E;
+      --accent-purple: #A855F7;
+      --ink-black: #111111;
+      --text-primary: #111111;
+      --text-muted: #404040;
+      --border-thick: 3px solid #111111;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --shadow-hard: 5px 5px 0 #111111;
+      --shadow-hard-sm: 3px 3px 0 #111111;
+      --font-display: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      --font-body: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: 18px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Top Navigation Bar (z-index: 150) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: #FFFFFF;
+      border-bottom: var(--border-thick);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 10px;
+      padding: 4px 10px;
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(-1.5deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111111;
+      color: var(--accent-yellow);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .conn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      border: 2px solid #FFFFFF;
+      display: inline-block;
+    }
+    .conn-dot.offline { background: var(--accent-coral); }
+    .conn-dot.demo { background: var(--accent-purple); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: var(--border-thick);
+      border-radius: var(--radius-btn);
+      background: var(--bg-surface);
+      color: var(--ink-black);
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #111111;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-yellow { background: var(--accent-yellow); color: var(--ink-black); }
+    .btn-coral { background: var(--accent-coral); color: #FFFFFF; }
+    .btn-cobalt { background: var(--accent-cobalt); color: #FFFFFF; }
+    .btn-mint { background: var(--accent-mint); color: var(--ink-black); }
+    .btn-purple { background: var(--accent-purple); color: #FFFFFF; }
+    .btn-host { background: #111111; color: var(--accent-yellow); }
+    .btn-bundle { background: var(--accent-yellow); color: #111111; }
+    .btn-lg { min-height: 54px; font-size: 1.12rem; padding: 12px 24px; box-shadow: var(--shadow-hard); }
+    .btn-block { width: 100%; }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+    }
+
+    .sticker {
+      display: inline-block;
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 10px;
+      padding: 4px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(-1.5deg);
+    }
+
+    .sticker-coral { background: var(--accent-coral); color: #FFFFFF; }
+    .sticker-cobalt { background: var(--accent-cobalt); color: #FFFFFF; }
+    .sticker-mint { background: var(--accent-mint); color: #111111; }
+    .sticker-purple { background: var(--accent-purple); color: #FFFFFF; }
+
+    /* Landing View */
+    .hero-banner {
+      background: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 #111111;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      margin: 8px 0 8px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .landing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      border: var(--border-thick);
+      border-radius: 12px;
+      background: #FFFDF0;
+      color: var(--ink-black);
+      margin-bottom: 12px;
+    }
+
+    .input:focus {
+      outline: none;
+      background: #FFFFFF;
+      box-shadow: 4px 4px 0 var(--accent-cobalt);
+    }
+
+    /* Demo Switcher Bar */
+    .demo-bar {
+      background: #111111;
+      color: #FFFFFF;
+      border: var(--border-thick);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-tab {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      border: 2px solid #FFFFFF;
+      border-radius: 8px;
+      background: transparent;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .demo-tab.active {
+      background: var(--accent-yellow);
+      color: #111111;
+      border-color: var(--accent-yellow);
+    }
+
+    /* Host Projector Layout */
+    .host-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(280px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .host-layout { grid-template-columns: 1fr; }
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .timer-box {
+      background: #111111;
+      color: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 14px;
+      padding: 8px 18px;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: var(--shadow-hard-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box.urgent {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      animation: pulse-shake 0.45s infinite alternate;
+    }
+
+    @keyframes pulse-shake {
+      from { transform: scale(1) rotate(-1deg); }
+      to { transform: scale(1.05) rotate(1deg); }
+    }
+
+    .term-showcase {
+      background: var(--accent-yellow);
+      border: 4px solid #111111;
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 #111111;
+      padding: 24px 20px;
+      text-align: center;
+      margin: 14px 0 20px;
+      transform: rotate(-0.8deg);
+    }
+
+    .term-text {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 900;
+      margin: 10px 0 4px;
+      line-height: 1.15;
+    }
+
+    .speaker-spotlight {
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 var(--accent-cobalt);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .spotlight-avatar {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .spotlight-name {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 900;
+      margin: 0 0 8px;
+    }
+
+    .speaker-queue {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .queue-chip {
+      border: var(--border-thick);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .queue-chip.active {
+      background: var(--accent-yellow);
+      box-shadow: var(--shadow-hard-sm);
+      transform: scale(1.06);
+    }
+
+    .queue-chip.done { opacity: 0.55; text-decoration: line-through; }
+    .queue-chip.muted { background: var(--accent-coral); color: #FFFFFF; text-decoration: line-through; }
+
+    /* Lobby QR Box */
+    .lobby-join-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .lobby-join-grid { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-hard);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-code-big {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: var(--accent-yellow);
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 6px 20px;
+      display: inline-block;
+      box-shadow: var(--shadow-hard);
+      margin: 8px 0;
+    }
+
+    .roster-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .player-chip {
+      background: #FFFFFF;
+      border: var(--border-thick);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 900;
+      box-shadow: var(--shadow-hard-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-chip.offline { opacity: 0.5; border-style: dashed; }
+
+    /* Sidebar Leaderboard */
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border: var(--border-thick);
+      border-radius: 12px;
+      background: #FFFDF0;
+      font-weight: 900;
+    }
+
+    .lb-row.is-speaker { background: #FFF8C2; }
+    .lb-row.is-voted { border-color: var(--accent-mint); }
+
+    .lb-score {
+      background: #111111;
+      color: var(--accent-yellow);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 22px;
+      background: #FFFFFF;
+      border: var(--border-thick);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-mint);
+      transition: width 0.25s ease;
+    }
+
+    /* Reveal Cards */
+    .truth-box {
+      background: var(--accent-mint);
+      border: 4px solid #111111;
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .truth-box p {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.5;
+      margin: 10px 0 0;
+    }
+
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .reveal-card {
+      border: var(--border-thick);
+      border-radius: 14px;
+      padding: 14px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .reveal-card.real {
+      background: #DCFCE7;
+      border-color: #111111;
+      box-shadow: 5px 5px 0 var(--accent-mint);
+    }
+
+    .delta-badge {
+      display: inline-block;
+      background: var(--accent-yellow);
+      border: 2px solid #111111;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    /* Settlement Podium */
+    .checkered-banner {
+      background-image: repeating-linear-gradient(45deg, #111111 0, #111111 14px, #FFE500 14px, #FFE500 28px);
+      height: 20px;
+      border: var(--border-thick);
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .podium-card {
+      border: 4px solid #111111;
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-hard);
+      background: #FFFFFF;
+    }
+
+    .podium-card.rank-1 { background: var(--accent-yellow); transform: scale(1.03); }
+    .podium-card.rank-2 { background: #E2E8F0; }
+    .podium-card.rank-3 { background: #FED7AA; }
+
+    /* Mobile Player View */
+    .player-shell {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .role-card {
+      border: 4px solid #111111;
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 #111111;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .role-realupper { background: #DCFCE7; }
+    .role-bluffer { background: #FFE4E6; }
+    .role-thinker { background: #DBEAFE; }
+
+    .secret-shield {
+      background: #111111;
+      color: var(--accent-yellow);
+      border: var(--border-thick);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-top: 12px;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      font-weight: 900;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secret-shield.revealed {
+      background: #FFFFFF;
+      color: #111111;
+      text-align: left;
+      font-size: 1.12rem;
+      line-height: 1.55;
+    }
+
+    .vote-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .vote-btn {
+      min-height: 60px;
+      font-size: 1.1rem;
+      justify-content: space-between;
+      padding: 12px 18px;
+    }
+
+    .mute-slam-btn {
+      min-height: 70px;
+      font-size: 1.3rem;
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      box-shadow: 6px 6px 0 #111111;
+      margin-top: 14px;
+    }
+
+    /* Full-Screen Comic Mute Slam Overlay (z-index: 400) */
+    .slam-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: radial-gradient(circle, rgba(255, 229, 0, 0.94) 0%, rgba(255, 77, 77, 0.95) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      animation: slam-in 0.18s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    @keyframes slam-in {
+      from { transform: scale(1.8) rotate(-8deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .slam-stamp {
+      background: #111111;
+      color: var(--accent-yellow);
+      border: 6px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 24px 36px;
+      font-size: clamp(2.4rem, 9vw, 5.2rem);
+      font-weight: 900;
+      transform: rotate(-4deg);
+      box-shadow: 12px 12px 0 #111111;
+    }
+
+    .slam-sub {
+      margin-top: 20px;
+      background: #FFFFFF;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 10px 22px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      box-shadow: var(--shadow-hard);
+    }
+
+    /* Native <dialog> Modals (Modern Web Guidance Compliant) */
+    dialog {
+      border: 4px solid #111111;
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 #111111;
+      background: #FFFDF0;
+      color: var(--ink-black);
+      padding: 0;
+      width: min(640px, calc(100vw - 28px));
+      max-height: calc(100dvh - 36px);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(17, 17, 17, 0.72);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      background: var(--accent-yellow);
+      border-bottom: var(--border-thick);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dialog-head h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .dialog-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      border-top: var(--border-thick);
+      background: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .dropzone {
+      border: 3px dashed #111111;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .dropzone.dragover { background: var(--accent-yellow); }
+
+    textarea.json-editor {
+      width: 100%;
+      min-height: 180px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      border: var(--border-thick);
+      border-radius: 12px;
+      padding: 10px;
+      background: #FFFFFF;
+    }
+
+    /* Toast (z-index: 600) */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(440px, calc(100vw - 32px));
+    }
+
+    .toast {
+      background: #111111;
+      color: var(--accent-yellow);
+      border: 3px solid var(--accent-yellow);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+    }
+
+    .toast.error {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .host-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      background: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🗣️ 9upper 吹水大王</span>
+      <span id="top-room-pill" class="room-pill hidden">
+        <span id="top-conn-dot" class="conn-dot"></span>
+        <span>房號 <strong id="top-room-code">----</strong></span>
+      </span>
+    </div>
+    <nav class="nav-actions" aria-label="遊戲功能列">
+      <button type="button" id="btn-qr" class="btn">📱 QR Code</button>
+      <button type="button" id="btn-rules" class="btn">📖 規則</button>
+      <button type="button" id="btn-settings" class="btn">⚙️ 設定/題庫</button>
+      <button type="button" id="btn-host" class="btn btn-host">🛠️ 主持後台</button>
+      <button type="button" id="btn-restart" class="btn btn-coral">🔄 重開</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Demo Mode Perspective Bar -->
+    <div id="demo-bar" class="demo-bar hidden">
+      <span>🧪 <strong>單機模擬模式</strong>（8 位虛擬團友・切換視角即時試玩）</span>
+      <div id="demo-bar-tabs" class="demo-bar-tabs"></div>
+    </div>
+
+    <!-- VIEW 1: LANDING -->
+    <section id="view-landing">
+      <div class="hero-banner">
+        <span class="sticker sticker-coral">破冰派對連線版・免閉眼密傳答案</span>
+        <h1 class="hero-title">🗣️ 9upper 吹水大王</h1>
+        <p class="hero-sub">大螢幕抽冷知識題目，只有 1 位「老實人」手機收到真實答案，其餘上台代表靠氣勢一本正經亂吹！支援 8–24 人大團契自動輪替與主審「咪吹水！」禁言卡。</p>
+      </div>
+
+      <div class="landing-grid">
+        <div class="card">
+          <span class="sticker">投影大螢幕</span>
+          <h2 style="margin: 12px 0 8px; font-weight: 900;">🎬 開房做主持</h2>
+          <p style="margin: 0 0 14px; color: var(--text-muted); font-weight: 700;">適合連接禮堂／活動室投影機，自動產生 QR Code 畀團友手機掃碼入房。</p>
+          <label class="field-label" for="input-host-room">自訂房號（留空自動隨機產生）</label>
+          <input id="input-host-room" class="input" type="text" maxlength="6" placeholder="例如：K7M9" autocomplete="off">
+          <button type="button" id="btn-create-host" class="btn btn-yellow btn-lg btn-block">🎬 建立房間（投影端）</button>
+        </div>
+
+        <div class="card">
+          <span class="sticker sticker-cobalt">團友手機</span>
+          <h2 style="margin: 12px 0 8px; font-weight: 900;">📱 加入房間</h2>
+          <p style="margin: 0 0 14px; color: var(--text-muted); font-weight: 700;">輸入大螢幕上嘅 4 碼房號同你嘅暱稱，手機即時接收秘密身份同投票。</p>
+          <label class="field-label" for="input-join-room">房間號碼</label>
+          <input id="input-join-room" class="input" type="text" maxlength="6" placeholder="輸入 4 碼房號" autocomplete="off">
+          <label class="field-label" for="input-join-name">你嘅暱稱</label>
+          <input id="input-join-name" class="input" type="text" maxlength="16" placeholder="例如：阿明 / Wing" autocomplete="nickname">
+          <button type="button" id="btn-join-player" class="btn btn-cobalt btn-lg btn-block">🚀 衝入房間</button>
+        </div>
+
+        <div class="card">
+          <span class="sticker sticker-purple">免伺服器試玩</span>
+          <h2 style="margin: 12px 0 8px; font-weight: 900;">🧪 單機模擬預覽</h2>
+          <p style="margin: 0 0 14px; color: var(--text-muted); font-weight: 700;">未部署到 Cloudflare 前，即刻喺瀏覽器體驗 8 人大團契完整流程（可切換主持／老實人／9upper／主審視角）。</p>
+          <button type="button" id="btn-start-demo" class="btn btn-purple btn-lg btn-block">🧪 啟動 8 人模擬試玩</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: HOST PROJECTOR -->
+    <section id="view-host" class="hidden">
+      <div class="host-layout">
+        <div id="host-main-stage" class="card"></div>
+        <aside class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <h2 style="margin:0; font-size:1.15rem; font-weight:900;">🏆 即時龍虎榜</h2>
+            <span id="host-player-count" class="sticker">0 人</span>
+          </div>
+          <div id="host-leaderboard" class="leaderboard-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MOBILE PLAYER -->
+    <section id="view-player" class="player-shell hidden">
+      <div class="card" style="margin-bottom: 14px; padding: 14px 16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="font-weight:900; font-size:1.1rem;">
+            <span id="player-my-avatar">🦊</span> <span id="player-my-name">團友</span>
+          </div>
+          <span class="lb-score tabular">積分：<span id="player-my-score">0</span></span>
+        </div>
+      </div>
+      <div id="player-stage"></div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Comic Mute Slam Overlay -->
+  <div id="mute-slam-overlay" class="slam-overlay hidden" aria-live="assertive">
+    <div class="slam-stamp">🤐 STOP! 咪吹水！</div>
+    <div id="mute-slam-text" class="slam-sub"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- MODAL 1: QR CODE -->
+  <dialog id="modal-qr" closedby="any" aria-labelledby="modal-qr-title">
+    <div class="dialog-head">
+      <h1 id="modal-qr-title">📱 掃描 QR Code 加入房間</h1>
+      <form method="dialog"><button type="submit" class="btn mini-btn" aria-label="關閉">✕</button></form>
+    </div>
+    <div class="dialog-body" style="text-align:center;">
+      <p style="font-weight:900; margin-top:0;">團友用手機相機掃描即可自動填入房號：</p>
+      <div id="modal-qr-canvas" class="qr-frame" style="margin: 10px auto;"></div>
+      <div style="margin-top:12px;">
+        <span class="room-code-big tabular" id="modal-qr-code">----</span>
+      </div>
+      <p id="modal-qr-url" style="font-size:0.85rem; word-break:break-all; color:var(--text-muted); margin-bottom:0;"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btn-copy-link" class="btn btn-yellow">📋 複製入房連結</button>
+      <form method="dialog"><button type="submit" class="btn">關閉</button></form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: RULES -->
+  <dialog id="modal-rules" closedby="any" aria-labelledby="modal-rules-title">
+    <div class="dialog-head">
+      <h1 id="modal-rules-title">📖 9upper 吹水大王 — 團契版規則</h1>
+      <form method="dialog"><button type="submit" class="btn mini-btn" aria-label="關閉">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-top:0; font-weight:700;">每一局系統會抽出一條冷知識題目，並自動分配角色：</p>
+      <ul style="line-height:1.7; font-weight:700; padding-left:20px;">
+        <li><strong>😇 老實人（1 位）</strong>：只有佢嘅手機會收到<strong>真實答案</strong>，要用自己說話解釋，令諗樣相信自己！</li>
+        <li><strong>🤡 9upper 吹水王（其餘上台代表）</strong>：完全唔知答案，要一臉認真咁作個似層層嘅解釋，呃到諗樣投自己！</li>
+        <li><strong>🕵️ 諗樣陪審團</strong>：3–6 人時為 1 位諗樣；7–24 人大團契時，每局自動抽 4–5 位輪流上台吹水，其餘團友全部化身「諗樣陪審團」一齊投票！</li>
+        <li><strong>🤐 咪吹水！禁言卡（每局 1 張）</strong>：由「主審諗樣」持有，聽到有人吹得太離譜可即時撳掣截停佢發言，直接跳去下一位！</li>
+      </ul>
+      <div class="card" style="background:#FFF8C2; padding:12px 14px; box-shadow:none;">
+        <strong>計分方式：</strong><br>
+        • 諗樣估中老實人：<strong>+2 分</strong><br>
+        • 老實人成功被估中：<strong>+2 分</strong>（獲過半數諗樣信任額外 <strong>+1 分</strong>）<br>
+        • 9upper 每呃到 1 位諗樣投票：<strong>+2 分</strong>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button type="submit" class="btn btn-yellow" autofocus>明白，開波！</button></form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: SETTINGS & QUESTION DECK EDITOR -->
+  <dialog id="modal-settings" closedby="any" aria-labelledby="modal-settings-title">
+    <div class="dialog-head">
+      <h1 id="modal-settings-title">⚙️ 遊戲設定與題庫編輯器</h1>
+      <form method="dialog"><button type="submit" class="btn mini-btn" aria-label="關閉">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px;">
+        <div>
+          <label class="field-label" for="cfg-rounds">總局數 (1-20)</label>
+          <input id="cfg-rounds" class="input tabular" type="number" min="1" max="20" value="6">
+        </div>
+        <div>
+          <label class="field-label" for="cfg-speakers">每局上台人數 (2-6)</label>
+          <input id="cfg-speakers" class="input tabular" type="number" min="2" max="6" value="5">
+        </div>
+        <div>
+          <label class="field-label" for="cfg-read">密傳睇答案 (秒)</label>
+          <input id="cfg-read" class="input tabular" type="number" min="5" max="30" value="12">
+        </div>
+        <div>
+          <label class="field-label" for="cfg-speak">每人吹水 (秒)</label>
+          <input id="cfg-speak" class="input tabular" type="number" min="15" max="120" value="45">
+        </div>
+        <div>
+          <label class="field-label" for="cfg-vote">投票限時 (秒)</label>
+          <input id="cfg-vote" class="input tabular" type="number" min="10" max="90" value="30">
+        </div>
+      </div>
+
+      <h2 style="font-size:1.02rem; font-weight:900; margin:6px 0 8px;">📚 冷知識題庫（支援拖放 JSON 或 Ctrl/Cmd+V 貼上）</h2>
+      <div id="deck-dropzone" class="dropzone">
+        拖放 <code>.json</code> 題庫檔案到此處，或直接於下方編輯／貼上（目前 <strong id="cfg-deck-count">45</strong> 題）
+      </div>
+      <textarea id="deck-json-editor" class="json-editor" aria-label="題庫 JSON 內容"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" id="btn-export-deck" class="btn mini-btn">⬇️ 匯出題庫 JSON</button>
+        <button type="button" id="btn-reset-deck" class="btn mini-btn">♻️ 還原內置 45 題</button>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btn-save-settings" class="btn btn-mint">💾 儲存設定與題庫</button>
+      <form method="dialog"><button type="submit" class="btn">關閉</button></form>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: HOST OVERRIDE PANEL -->
+  <dialog id="modal-host" closedby="any" aria-labelledby="modal-host-title">
+    <div class="dialog-head">
+      <h1 id="modal-host-title">🛠️ 主持後台控制</h1>
+      <form method="dialog"><button type="submit" class="btn mini-btn" aria-label="關閉">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-top:0; font-size:0.9rem; font-weight:700; color:var(--text-muted);">
+        快捷鍵：<code>Space</code> 暫停／繼續計時 ・ <code>→</code> 下一階段／下一位講者
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" id="host-ctl-pause" class="btn btn-yellow mini-btn">⏸️ 暫停／繼續計時</button>
+        <button type="button" id="host-ctl-next" class="btn btn-cobalt mini-btn">⏭️ 強制下一階段</button>
+        <button type="button" id="host-ctl-mute" class="btn btn-coral mini-btn">🤐 代用禁言卡</button>
+        <button type="button" id="host-ctl-settle" class="btn btn-purple mini-btn">🏆 直跳最終頒獎台</button>
+      </div>
+      <h2 style="font-size:1rem; font-weight:900; margin:0 0 8px;">👥 團友分數微調與管理</h2>
+      <div id="host-player-controls"></div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button type="submit" class="btn">完成</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // MANDATORY: Capture clean INITIAL_HTML_SNAPSHOT BEFORE init() mutates DOM
+    // =========================================================================
+    const INITIAL_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    const GAME_CONFIG = {
+      totalRounds: 6,
+      maxSpeakersPerRound: 5,
+      minPlayers: 3,
+      maxPlayers: 24,
+      readAnswerSec: 12,
+      speakTimeSec: 45,
+      voteTimeSec: 30,
+      scoreThinkerHit: 2,
+      scoreRealupperHit: 2,
+      scoreRealupperMajorityBonus: 1,
+      scoreBlufferPerVote: 2,
+      muteCardsPerRound: 1,
+      wsPingMs: 25000,
+      wsReconnectBaseMs: 1200,
+      wsReconnectMaxMs: 12000
+    };
+
+    const BUILTIN_DECK = [
+      { id: "q01", category: "冷知識", term: "伏尼契手稿", answer: "一本 15 世紀嘅神秘古書，入面寫滿無人解讀到嘅文字同奇特植物插畫，至今都未知作者係邊個同寫乜。" },
+      { id: "q02", category: "日本文化", term: "精靈馬", answer: "日本盂蘭盆節用青瓜同茄子插竹籤整成嘅小馬同牛，象徵接祖先快啲返屋企（青瓜馬），離開嗰陣慢慢行（茄子牛）。" },
+      { id: "q03", category: "趣味動物", term: "袋熊方形便便", answer: "澳洲袋熊係世上唯一會排出正方體便便嘅動物，因為佢哋腸道彈性唔均勻，方形仲可以防止滾走，方便喺石頭上標記地盤。" },
+      { id: "q04", category: "趣味法則", term: "史特金定律", answer: "科幻作家史特金提出嘅經典觀察：「任何類型作品入面，九成都係普通貨色」，用嚟回應人哋批評科幻小說質素參差。" },
+      { id: "q05", category: "程式文化", term: "橡皮鴨除錯法", answer: "程式員遇到 Bug 嗰陣，放隻黃色膠鴨喺枱面，逐行程式碼講解畀隻鴨聽，講講下自己就會搵到問題喺邊。" },
+      { id: "q06", category: "自然奇趣", term: "企鵝送石仔", answer: "阿德利企鵝求偶嗰陣，雄性企鵝會周圍搵最圓滑靚仔嘅小石頭送畀心儀對象，如果對方收下就代表答應一齊築巢。" },
+      { id: "q07", category: "世界法例", term: "瑞士天竺鼠伴侶法", answer: "瑞士法例規定唔准只養一隻天竺鼠，因為佢哋係群居動物，一定要成雙成對養，當地甚至有「租借天竺鼠」服務幫單身鼠搵伴。" },
+      { id: "q08", category: "品牌冷知識", term: "全球最大輪胎廠", answer: "按年產量計，全球製造最多輪胎嘅公司竟然係樂高（LEGO），每年出產超過三億條迷你玩具車呔，多過任何真車呔廠。" },
+      { id: "q09", category: "地理奇觀", term: "撒哈拉之眼", answer: "位於毛里塔尼亞撒哈拉沙漠嘅巨型同心圓地質結構，直徑 40 公里，喺太空望落去好似一隻藍色巨眼，係地殼隆起侵蝕形成。" },
+      { id: "q10", category: "歐洲趣聞", term: "德國樹的郵箱", answer: "德國一棵超過 500 年嘅老橡樹有專屬郵政地址，大家會寄信去樹窿度交朋友，其他人可以自己爬梯拎信覆信，撮合過百對情侶。" },
+      { id: "q11", category: "香港文化", term: "香港午炮", answer: "銅鑼灣避風塘每日中午 12 點由怡和洋行鳴放禮炮，源於 1860 年代怡和私自鳴炮歡迎大班，結果被罰「以後每日中午都要放炮報時」。" },
+      { id: "q12", category: "香港飲食", term: "茶走", answer: "港式茶餐廳術語，指奶茶唔落砂糖同淡奶，改落煉奶，因為煉奶本身甜又香滑，以前熟客驚砂糖唔溶而發明。" },
+      { id: "q13", category: "動物奧秘", term: "章魚的三個心臟", answer: "章魚有三個心臟，兩個負責泵血去鰓部呼吸，一個負責泵血去全身；而且游水嗰陣主心臟會暫停跳動，所以佢哋寧願爬都唔鍾意游。" },
+      { id: "q14", category: "國家象徵", term: "蘇格蘭國獸", answer: "蘇格蘭嘅官方國獸竟然係傳說生物「獨角獸」，因為古代凱爾特人覺得獨角獸象徵純潔、勇氣同自由奔放嘅精神。" },
+      { id: "q15", category: "歷史科技", term: "維京太陽石", answer: "傳說古代北歐航海家喺陰天睇唔到太陽時，會用一塊叫方解石嘅透明晶體透過偏振光原理，搵出太陽喺雲層後面嘅方向嚟導航。" },
+      { id: "q16", category: "飲食冷知識", term: "蝴蝶餅的結", answer: "傳說中世紀歐洲修道士將剩餘麵團扭成雙手交叉喺胸前祈禱嘅形狀，烤成蝴蝶餅（Pretzel）獎勵背熟禱文嘅小朋友。" },
+      { id: "q17", category: "日常迷思", term: "企鵝的膝蓋", answer: "企鵝其實有膝蓋，仲有好長嘅大腿骨，只不過全部縮埋喺厚厚嘅羽毛同皮下脂肪入面，所以望落好似長年踎低行路。" },
+      { id: "q18", category: "城市奇聞", term: "威尼斯貢多拉顏色", answer: "威尼斯所有傳統貢多拉船身規定必須油成黑色，係因為 17 世紀當地政府為咗避免貴族用金銀絲綢鬥豪鬥炫富而立法統一。" },
+      { id: "q19", category: "世界法例", term: "法國法棍法例", answer: "法國 1993 年立法規定「傳統法棍麵包」只准用麵粉、水、酵母同鹽四種材料，唔准落添加劑，亦唔准冷凍過，否則唔叫傳統法棍。" },
+      { id: "q20", category: "奇趣職業", term: "冰島精靈顧問", answer: "冰島起公路或開發土地前，有時會請研究民間傳說嘅顧問評估工程會唔會影響「隱藏精靈（Huldufólk）」，甚至試過為一塊大石改道。" },
+      { id: "q21", category: "極地生活", term: "南極洲唯一 ATM", answer: "南極洲麥克默多研究站內設有兩部 ATM（一部常用一部備用），係地球最南端嘅提款機，科學家用嚟拎現金喺站內買紀念品同飲品。" },
+      { id: "q22", category: "動物奧秘", term: "紅鶴單腳站立", answer: "科學家發現紅鶴單腳企其實比雙腳企更慳力，因為佢哋腳部關節有自動鎖定結構，就算瞓著咗都可以靠單腳穩穩企住唔使出力。" },
+      { id: "q23", category: "歷史典故", term: "哥倫布蛋", answer: "傳說哥倫布發現新大陸後有人話「邊個都做到」，哥倫布叫大家將隻雞蛋棟起無人得，佢輕輕敲扁蛋底就企穩，比喻難在第一個諗到。" },
+      { id: "q24", category: "飲食冷知識", term: "香蕉其實係漿果", answer: "喺植物學分類入面，香蕉同西瓜都屬於「漿果（Berry）」，反而士多啤梨同紅桑子因為種子喺表面，嚴格嚟講並唔係漿果。" },
+      { id: "q25", category: "動物奧秘", term: "長頸鹿的舌頭", answer: "長頸鹿條舌頭長達 45 厘米，而且係紫黑色嘅，科學家認為深色黑色素可以幫條舌頭防曬，等佢哋喺烈日下食樹葉唔會曬傷。" },
+      { id: "q26", category: "太空趣聞", term: "太空人雪糕", answer: "市面上賣嘅乾燥脆身「太空人雪糕」其實好少真係上過太空，因為食落太多碎屑，喺無重力太空艙飄來飄去會影響儀器。" },
+      { id: "q27", category: "日本奇趣", term: "日本貓站長", answer: "日本和歌山貴志站因為客量太少差啲停運，2007 年任命車站隔離隻三花貓「小玉」做名譽站長，結果吸引全球遊客打卡，成功救返條鐵路。" },
+      { id: "q28", category: "動物行為", term: "貓咪踩奶", answer: "貓仔喺梳化或者主人身上輪流用前掌按壓，係保留咗 BB 時期按摩媽媽肚皮飲奶嘅動作，代表佢覺得好安心同當你係屋企人。" },
+      { id: "q29", category: "自然語言", term: "蜜蜂八字舞", answer: "工蜂搵到靚花蜜返到蜂巢之後，會喺蜂巢上面跳「8 字形搖擺舞」，用身體角度同搖擺時間話畀同伴知花田喺邊個方向同幾遠。" },
+      { id: "q30", category: "英國傳統", term: "泰晤士河數天鵝", answer: "根據英國古老傳統，泰晤士河上所有無標記嘅疣鼻天鵝都屬於英國君主，每年夏天仲會舉行「數天鵝儀式（Swan Upping）」幫天鵝做體檢。" },
+      { id: "q31", category: "宇宙謎題", term: "費米悖論", answer: "物理學家費米食晏時隨口問嘅難題：宇宙咁大、適合生命嘅星球咁多，按理應該好多外星文明，但「佢哋全部去咗邊度？」" },
+      { id: "q32", category: "古代建築", term: "羅馬混凝土", answer: "古羅馬人起嘅海港同建築二千年都好穩陣，科學家近年發現秘訣係佢哋落咗火山灰同石灰塊，一旦有細微裂縫，雨水滲入就會觸發化學反應自動修補。" },
+      { id: "q33", category: "日本文化", term: "大佛的鼻孔", answer: "日本奈良東大寺入面有條大木柱底有個窿，大細同奈良大佛個鼻孔一模一樣，傳說只要成功捐過個窿，來年就會順順利利、開運平安。" },
+      { id: "q34", category: "歷史遺址", term: "金字塔尖頂", answer: "埃及吉薩大金字塔原本表面鋪滿白色石灰岩，最頂端仲有一塊叫「頂石」嘅巨石，傳說包住金銀合金，喺沙漠太陽下會閃閃發光。" },
+      { id: "q35", category: "自然奇觀", term: "藍鯨的心臟", answer: "藍鯨係地球史上最大嘅動物，佢個心臟重達 180 公斤，大細差唔多等於一架高爾夫球車，潛水時每分鐘只係跳大約 8 至 10 下。" },
+      { id: "q36", category: "香港文化", term: "大坑舞火龍", answer: "始於 1880 年代中秋節嘅香港傳統習俗，村民用珍珠草紮成幾十米長、插滿萬支線香嘅火龍喺大街小巷穿梭三晚，祈求社區平安，已列入非遺。" },
+      { id: "q37", category: "香港交通", term: "叮叮雙層電車", answer: "香港電車 1904 年通車時原本係單層，到 1912 年為咗載多啲客改做雙層，當時上層係露天無頂，落雨要撐遮，去到 1925 年先全部加頂。" },
+      { id: "q38", category: "新加坡地標", term: "魚尾獅的由來", answer: "新加坡魚尾獅其實唔係古代神話生物，而係 1964 年由旅遊促進局委託設計師創作嘅吉祥物，結合「獅城」名稱同古代漁村歷史。" },
+      { id: "q39", category: "自然奧秘", term: "海獺手拖手瞓覺", answer: "海獺喺海面仰睡嗰陣，會互相拖住對方隻手仔，或者用海帶將自己同同伴捲埋一齊，防止瞓著之後被海浪沖散。" },
+      { id: "q40", category: "墨西哥文化", term: "萬壽菊花瓣路", answer: "墨西哥傳統節日會用大量鮮橙色萬壽菊花瓣鋪路，當地人相信佢濃烈嘅花香同耀眼顏色可以為遠行嘅家人引路返屋企團聚。" },
+      { id: "q41", category: "運動冷知識", term: "高爾夫球凹洞", answer: "早期高爾夫球其實係滑面嘅，後來球手發現打花咗、有凹痕嘅舊波反而飛得更遠，科學家先發現凹洞可以減少空氣阻力同增加升力。" },
+      { id: "q42", category: "科學趣聞", term: "微波爐的發明", answer: "1945 年工程師斯賓塞測試雷達元件嗰陣，發現褲袋入面排朱古力突然溶晒，佢再用爆谷同雞蛋試，結果意外發明咗微波爐。" },
+      { id: "q43", category: "心理效應", term: "宜家效應", answer: "心理學現象：當人親手組裝或參與製作一件物品（好似砌 IKEA 傢俬），就算砌得有啲歪，佢都會覺得件嘢比現成買返嚟嘅更有價值。" },
+      { id: "q44", category: "日常設計", term: "牛仔褲細袋仔", answer: "牛仔褲右邊大袋入面嗰個超細嘅袋仔，19 世紀原本唔係用嚟放散銀或者耳機，而係專登設計嚟放西部牛仔嘅懷錶（陀錶）。" },
+      { id: "q45", category: "太空趣聞", term: "阿波羅11號的筆", answer: "太空人登月回程前意外整斷咗啟動引擎嘅開關掣，結果奧爾德林用一支普通嘅毛筆頭箱頭筆插入去頂住個開關，成功點火返地球。" }
+    ];
+
+    const memoryStore = new Map();
+    const safeStorage = {
+      get(key) {
+        try { return window.localStorage.getItem(key); } catch (_e) { return memoryStore.get(key) ?? null; }
+      },
+      set(key, val) {
+        memoryStore.set(key, String(val));
+        try { window.localStorage.setItem(key, String(val)); } catch (_e) { /* fallback active */ }
+      },
+      remove(key) {
+        memoryStore.delete(key);
+        try { window.localStorage.removeItem(key); } catch (_e) { /* fallback active */ }
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function genRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    const SFX = {
+      ctx: null,
+      ensure() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      tone(freq, dur, type = "square", vol = 0.08, delay = 0) {
+        try {
+          this.ensure();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (_e) { /* audio optional */ }
+      },
+      pop() { this.tone(520, 0.09, "triangle", 0.1); },
+      tick() { this.tone(880, 0.05, "square", 0.05); },
+      vote() { this.tone(660, 0.08, "sine", 0.09); this.tone(880, 0.12, "sine", 0.09, 0.07); },
+      muteSlam() {
+        this.tone(180, 0.25, "sawtooth", 0.14, 0);
+        this.tone(130, 0.35, "sawtooth", 0.14, 0.12);
+        this.tone(95, 0.4, "square", 0.12, 0.24);
+      },
+      fanfare() {
+        [523, 659, 784, 1046].forEach((f, idx) => this.tone(f, 0.18, "triangle", 0.11, idx * 0.1));
+      }
+    };
+
+    let wakeLockSentinel = null;
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+        }
+      } catch (_e) { /* graceful degradation */ }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && App.mode !== "landing") {
+        requestWakeLock();
+      }
+    });
+
+    function showToast(msg, isError = false) {
+      const stack = document.getElementById("toast-stack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function renderQrInto(container, urlText) {
+      if (!container) return;
+      container.innerHTML = "";
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(urlText);
+          qr.make();
+          const svg = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+          container.innerHTML = svg;
+          const svgEl = container.querySelector("svg");
+          if (svgEl) {
+            svgEl.style.width = "180px";
+            svgEl.style.height = "180px";
+            svgEl.style.display = "block";
+          }
+          return;
+        } catch (_e) { /* fallback below */ }
+      }
+      const fallback = document.createElement("div");
+      fallback.style.padding = "18px";
+      fallback.style.fontWeight = "900";
+      fallback.textContent = "請輸入房號加入";
+      container.appendChild(fallback);
+    }
+
+    const App = {
+      mode: "landing",
+      isDemo: false,
+      demoPerspective: "host",
+      roomCode: "",
+      hostKey: "",
+      playerId: "",
+      playerName: "",
+      playerAvatar: "🦊",
+      ws: null,
+      wsConnected: false,
+      wsRetryMs: GAME_CONFIG.wsReconnectBaseMs,
+      pingTimer: null,
+      reconnectTimer: null,
+      tickTimer: null,
+      clockOffsetMs: 0,
+      lastMuteEventTs: 0,
+      lastPhaseRendered: "",
+      secretShieldOpen: false,
+      localDeck: BUILTIN_DECK.map((q) => ({ ...q })),
+      state: null,
+      demoEngine: null
+    };
+
+    function getJoinUrl() {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      return `${base}?room=${encodeURIComponent(App.roomCode || "MAIN")}&join=1`;
+    }
+
+    function sendMsg(payload) {
+      if (App.isDemo && App.demoEngine) {
+        App.demoEngine.handleAction(payload);
+        return;
+      }
+      if (!App.ws || App.ws.readyState !== WebSocket.OPEN) {
+        showToast("連線暫時中斷，正在自動重連...", true);
+        return;
+      }
+      const full = { ...payload };
+      if (App.mode === "host" && App.hostKey) full.hostKey = App.hostKey;
+      App.ws.send(JSON.stringify(full));
+    }
+
+    function closeSocket() {
+      if (App.pingTimer) { clearInterval(App.pingTimer); App.pingTimer = null; }
+      if (App.reconnectTimer) { clearTimeout(App.reconnectTimer); App.reconnectTimer = null; }
+      if (App.ws) {
+        try { App.ws.onclose = null; App.ws.close(); } catch (_e) {}
+        App.ws = null;
+      }
+      App.wsConnected = false;
+    }
+
+    function connectWebSocket(role, roomCode, extra = {}) {
+      closeSocket();
+      App.isDemo = false;
+      App.mode = role;
+      App.roomCode = roomCode.toUpperCase();
+      safeStorage.set("nineupper_session", JSON.stringify({
+        role,
+        roomCode: App.roomCode,
+        hostKey: App.hostKey,
+        playerId: App.playerId,
+        playerName: App.playerName
+      }));
+
+      if (window.location.protocol === "file:") {
+        showToast("目前為本機檔案預覽，請按「單機模擬試玩」或部署至 Cloudflare Worker 連線", true);
+        updateConnectionBadge();
+        return;
+      }
+
+      const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const wsUrl = `${proto}//${window.location.host}/ws/${encodeURIComponent(App.roomCode)}`;
+
+      try {
+        const ws = new WebSocket(wsUrl);
+        App.ws = ws;
+
+        ws.addEventListener("open", () => {
+          App.wsConnected = true;
+          App.wsRetryMs = GAME_CONFIG.wsReconnectBaseMs;
+          updateConnectionBadge();
+          requestWakeLock();
+
+          if (role === "host") {
+            ws.send(JSON.stringify({
+              type: "JOIN_HOST",
+              roomCode: App.roomCode,
+              hostKey: App.hostKey || safeStorage.get(`nineupper_host_${App.roomCode}`) || "",
+              forceClaim: Boolean(extra.forceClaim)
+            }));
+          } else {
+            ws.send(JSON.stringify({
+              type: "JOIN_PLAYER",
+              name: App.playerName,
+              playerId: App.playerId || safeStorage.get(`nineupper_pid_${App.roomCode}`) || ""
+            }));
+          }
+
+          App.pingTimer = setInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ type: "PING" }));
+            }
+          }, GAME_CONFIG.wsPingMs);
+        });
+
+        ws.addEventListener("message", (evt) => {
+          try {
+            const msg = JSON.parse(evt.data);
+            handleServerMessage(msg);
+          } catch (_e) {
+            showToast("收到無法解析嘅伺服器訊息", true);
+          }
+        });
+
+        ws.addEventListener("close", () => {
+          App.wsConnected = false;
+          updateConnectionBadge();
+          if (App.pingTimer) { clearInterval(App.pingTimer); App.pingTimer = null; }
+          if (App.mode !== "landing" && !App.isDemo) {
+            const delay = App.wsRetryMs;
+            App.wsRetryMs = Math.min(GAME_CONFIG.wsReconnectMaxMs, Math.round(App.wsRetryMs * 1.6));
+            App.reconnectTimer = setTimeout(() => connectWebSocket(role, App.roomCode), delay);
+          }
+        });
+
+        ws.addEventListener("error", () => {
+          showToast("WebSocket 連線異常，正在嘗試重新連線...", true);
+        });
+      } catch (_e) {
+        showToast("無法建立 WebSocket 連線，請改用單機模擬試玩", true);
+      }
+    }
+
+    function handleServerMessage(msg) {
+      if (!msg || typeof msg.type !== "string") return;
+      switch (msg.type) {
+        case "PONG":
+          return;
+        case "HOST_AUTH":
+          App.hostKey = msg.hostKey;
+          App.roomCode = msg.roomCode;
+          if (Array.isArray(msg.deck) && msg.deck.length > 0) App.localDeck = msg.deck;
+          safeStorage.set(`nineupper_host_${App.roomCode}`, App.hostKey);
+          showToast(`房間 ${App.roomCode} 已就緒！`);
+          return;
+        case "PLAYER_JOINED":
+          App.playerId = msg.playerId;
+          App.playerName = msg.name;
+          App.playerAvatar = msg.avatar;
+          safeStorage.set(`nineupper_pid_${App.roomCode}`, App.playerId);
+          showToast(`歡迎 ${msg.avatar} ${msg.name} 加入房間！`);
+          return;
+        case "DECK_UPDATED":
+          if (Array.isArray(msg.deck)) App.localDeck = msg.deck;
+          showToast(`題庫已更新（共 ${msg.count} 題）`);
+          return;
+        case "REMOVED":
+          showToast(msg.message || "你已被移出房間", true);
+          returnToLanding();
+          return;
+        case "ERROR":
+          showToast(msg.message || "操作失敗", true);
+          return;
+        case "STATE":
+          App.state = msg;
+          if (msg.serverNow) App.clockOffsetMs = msg.serverNow - Date.now();
+          if (msg.lastEvent && msg.lastEvent.type === "MUTE_SLAM" && msg.lastEvent.ts !== App.lastMuteEventTs) {
+            App.lastMuteEventTs = msg.lastEvent.ts;
+            triggerMuteSlamOverlay(msg.lastEvent.byName, msg.lastEvent.mutedSpeakerName);
+          }
+          if (msg.phase !== App.lastPhaseRendered) {
+            App.secretShieldOpen = false;
+            if (msg.phase === "REVEAL" || msg.phase === "SETTLEMENT") SFX.fanfare();
+            else if (msg.phase === "SECRET_BRIEF" || msg.phase === "VOTING") SFX.pop();
+            App.lastPhaseRendered = msg.phase;
+          }
+          renderApp();
+          return;
+      }
+    }
+
+    function triggerMuteSlamOverlay(byName, mutedName) {
+      const overlay = document.getElementById("mute-slam-overlay");
+      const text = document.getElementById("mute-slam-text");
+      if (!overlay || !text) return;
+      SFX.muteSlam();
+      text.textContent = `${byName} 截停咗 ${mutedName} 發言！直接跳下一位！`;
+      overlay.classList.remove("hidden");
+      setTimeout(() => { overlay.classList.add("hidden"); }, 2200);
+    }
+
+    function updateConnectionBadge() {
+      const pill = document.getElementById("top-room-pill");
+      const dot = document.getElementById("top-conn-dot");
+      const code = document.getElementById("top-room-code");
+      if (App.mode === "landing") {
+        pill.classList.add("hidden");
+        return;
+      }
+      pill.classList.remove("hidden");
+      code.textContent = App.roomCode || "DEMO";
+      dot.className = "conn-dot " + (App.isDemo ? "demo" : App.wsConnected ? "" : "offline");
+    }
+
+    function getRemainingSec(st) {
+      if (!st) return 0;
+      if (st.timerPaused) return Math.ceil((st.pausedRemainingMs || 0) / 1000);
+      if (!st.phaseEndsAt) return 0;
+      const nowSynced = Date.now() + App.clockOffsetMs;
+      return Math.max(0, Math.ceil((st.phaseEndsAt - nowSynced) / 1000));
+    }
+
+    function renderApp() {
+      updateConnectionBadge();
+      const landing = document.getElementById("view-landing");
+      const hostView = document.getElementById("view-host");
+      const playerView = document.getElementById("view-player");
+      const demoBar = document.getElementById("demo-bar");
+
+      landing.classList.toggle("hidden", App.mode !== "landing");
+      demoBar.classList.toggle("hidden", !App.isDemo);
+
+      if (App.mode === "landing" || !App.state) {
+        hostView.classList.add("hidden");
+        playerView.classList.add("hidden");
+        return;
+      }
+
+      if (App.isDemo) renderDemoBar();
+
+      const activeViewRole = App.isDemo ? (App.demoPerspective === "host" ? "host" : "player") : App.mode;
+      hostView.classList.toggle("hidden", activeViewRole !== "host");
+      playerView.classList.toggle("hidden", activeViewRole !== "player");
+
+      if (activeViewRole === "host") renderHostView(App.state);
+      else renderPlayerView(App.state);
+      renderHostOverrideControls(App.state);
+    }
+
+    function renderHostView(st) {
+      const stage = document.getElementById("host-main-stage");
+      const lb = document.getElementById("host-leaderboard");
+      const countEl = document.getElementById("host-player-count");
+      const playerMap = new Map(st.players.map((p) => [p.id, p]));
+
+      countEl.textContent = `${st.players.length} 人`;
+      lb.innerHTML = st.players.length === 0
+        ? `<p style="color:var(--text-muted); font-weight:700; text-align:center;">等待團友掃 QR Code 入房...</p>`
+        : st.players.map((p, idx) => {
+            const isSpeaker = st.speakerIds.includes(p.id);
+            const hasVoted = st.votedThinkerIds && st.votedThinkerIds.includes(p.id);
+            const isChief = p.id === st.chiefThinkerId && st.phase !== "LOBBY" && st.phase !== "SETTLEMENT";
+            let tag = "";
+            if (st.phase !== "LOBBY" && st.phase !== "SETTLEMENT") {
+              if (isSpeaker) tag = `<span class="sticker" style="font-size:0.74rem; padding:2px 6px;">🎤 上台</span>`;
+              else if (isChief) tag = `<span class="sticker sticker-coral" style="font-size:0.74rem; padding:2px 6px;">🤐 主審</span>`;
+              else tag = `<span class="sticker sticker-cobalt" style="font-size:0.74rem; padding:2px 6px;">🕵️ 諗樣</span>`;
+            }
+            const voteMark = st.phase === "VOTING" && !isSpeaker ? (hasVoted ? " ✅" : " ⏳") : "";
+            const offlineMark = p.connected ? "" : " (斷線)";
+            return `
+              <div class="lb-row ${isSpeaker ? "is-speaker" : ""} ${hasVoted ? "is-voted" : ""}">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="tabular">#${idx + 1}</span>
+                  <span>${escapeHtml(p.avatar)} ${escapeHtml(p.name)}${offlineMark}${voteMark}</span>
+                  ${tag}
+                </div>
+                <span class="lb-score tabular">${p.score} 分</span>
+              </div>
+            `;
+          }).join("");
+
+      const rem = getRemainingSec(st);
+      const timerHtml = (st.phaseEndsAt || st.timerPaused)
+        ? `<div class="timer-box tabular ${rem <= 5 && !st.timerPaused ? "urgent" : ""}" id="live-timer-box">⏱️ ${st.timerPaused ? "已暫停" : rem + "s"}</div>`
+        : "";
+
+      if (st.phase === "LOBBY") {
+        const canStart = st.players.length >= st.config.minPlayers;
+        const scaleNote = st.players.length >= 7
+          ? `大團契模式自動啟動：每局輪流抽 ${Math.min(st.config.maxSpeakersPerRound, st.players.length - 2)} 位代表上台吹水，其餘做諗樣陪審團投票！`
+          : `經典模式：每局 1 位諗樣，其餘團友全部上台吹水（7 人以上自動切換大團契輪替）`;
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-cobalt">大廳等待中</span>
+            <span class="sticker">題庫：${st.deckCount} 題・共 ${st.totalRounds} 局</span>
+          </div>
+          <div class="lobby-join-grid">
+            <div id="lobby-qr-box" class="qr-frame"></div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">手機掃描 QR Code 或輸入房號加入：</div>
+              <div class="room-code-big tabular">${escapeHtml(st.roomCode)}</div>
+              <p style="margin:6px 0 0; font-weight:700; color:var(--text-muted);">${escapeHtml(scaleNote)}</p>
+            </div>
+          </div>
+          <div class="roster-grid">
+            ${st.players.map((p) => `<span class="player-chip ${p.connected ? "" : "offline"}">${escapeHtml(p.avatar)} ${escapeHtml(p.name)}</span>`).join("")}
+          </div>
+          <button type="button" id="btn-host-start" class="btn btn-mint btn-lg btn-block" ${canStart ? "" : "disabled"}>
+            ${canStart ? `🚀 全員準備好，開波！（${st.players.length} 人）` : `⏳ 最少需要 ${st.config.minPlayers} 位團友先可以開局（目前 ${st.players.length} 人）`}
+          </button>
+        `;
+        renderQrInto(document.getElementById("lobby-qr-box"), getJoinUrl());
+        const startBtn = document.getElementById("btn-host-start");
+        if (startBtn) startBtn.addEventListener("click", () => sendMsg({ type: "START_GAME" }));
+        return;
+      }
+
+      if (st.phase === "ROUND_INTRO") {
+        const chief = playerMap.get(st.chiefThinkerId);
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-purple">第 ${st.round} / ${st.totalRounds} 局</span>
+            <span class="sticker sticker-cobalt">本局陣容公布</span>
+          </div>
+          <div class="term-showcase">
+            <span class="sticker sticker-coral">${escapeHtml(st.question?.category || "冷知識")}</span>
+            <div class="term-text">${escapeHtml(st.question?.term || "")}</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-weight:900; margin-bottom:8px;">🎤 本局上台吹水代表（按發言次序）：</div>
+            <div class="speaker-queue" style="justify-content:flex-start;">
+              ${st.speakerIds.map((id, i) => {
+                const p = playerMap.get(id);
+                return `<span class="queue-chip">${i + 1}. ${escapeHtml(p?.avatar || "")} ${escapeHtml(p?.name || "")}</span>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="card" style="background:#DBEAFE; padding:12px 16px; box-shadow:none; margin-bottom:18px;">
+            <strong>🕵️ 本局諗樣陪審團（${st.thinkerIds.length} 位）</strong>：
+            ${st.thinkerIds.map((id) => {
+              const p = playerMap.get(id);
+              return escapeHtml((p?.avatar || "") + " " + (p?.name || ""));
+            }).join("、")}
+            <div style="margin-top:6px; color:#B91C1C; font-weight:900;">
+              🤐 本局「咪吹水！」禁言卡持有人：${escapeHtml(chief ? `${chief.avatar} ${chief.name}` : "主持")}
+            </div>
+          </div>
+          <button type="button" id="btn-host-next" class="btn btn-yellow btn-lg btn-block">📩 密傳身份同答案到手機！</button>
+        `;
+        document.getElementById("btn-host-next").addEventListener("click", () => sendMsg({ type: "NEXT_PHASE" }));
+        return;
+      }
+
+      if (st.phase === "SECRET_BRIEF") {
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-purple">第 ${st.round} / ${st.totalRounds} 局・密傳身份</span>
+            ${timerHtml}
+          </div>
+          <div class="term-showcase">
+            <span class="sticker sticker-coral">${escapeHtml(st.question?.category || "冷知識")}</span>
+            <div class="term-text">${escapeHtml(st.question?.term || "")}</div>
+          </div>
+          <div class="card" style="background:#111111; color:#FFE500; text-align:center; padding:24px; margin-bottom:18px;">
+            <div style="font-size:2.4rem; margin-bottom:6px;">🔒📱</div>
+            <div style="font-size:1.35rem; font-weight:900;">請望實自己手機睇身份！（唔使閉眼，小心隔籬偷睇）</div>
+            <p style="color:#FFFDF0; margin:8px 0 0; font-weight:700;">只有 1 位老實人會收到真實答案，9upper 快啲諗定點一本正經吹水！</p>
+          </div>
+          <button type="button" id="btn-host-next" class="btn btn-mint btn-lg btn-block">🎤 準備好，開始輪流發言！</button>
+        `;
+        document.getElementById("btn-host-next").addEventListener("click", () => sendMsg({ type: "NEXT_PHASE" }));
+        return;
+      }
+
+      if (st.phase === "SPEAKING") {
+        const activeSpk = playerMap.get(st.activeSpeakerId);
+        const chief = playerMap.get(st.chiefThinkerId);
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-purple">第 ${st.round} / ${st.totalRounds} 局・吹水進行中</span>
+            ${timerHtml}
+          </div>
+          <div class="term-showcase" style="padding:14px 18px; margin:8px 0 14px;">
+            <span class="sticker sticker-coral">${escapeHtml(st.question?.category || "")}</span>
+            <div class="term-text" style="font-size:clamp(1.7rem,4vw,2.6rem);">${escapeHtml(st.question?.term || "")}</div>
+          </div>
+          <div class="speaker-spotlight">
+            <span class="sticker sticker-cobalt">第 ${st.currentSpeakerIndex + 1} / ${st.speakerIds.length} 位發言</span>
+            <div class="spotlight-avatar">${escapeHtml(activeSpk?.avatar || "🎤")}</div>
+            <div class="spotlight-name">${escapeHtml(activeSpk?.name || "")}</div>
+            <div style="font-weight:700; color:var(--text-muted);">
+              ${st.muteUsed
+                ? `🤐 本局禁言卡已由 ${escapeHtml(st.muteUsedBy || "")} 使用`
+                : `🤐 主審 ${escapeHtml(chief?.name || "")} 手持 1 張「咪吹水！」禁言卡`}
+            </div>
+          </div>
+          <div class="speaker-queue">
+            ${st.speakerIds.map((id, idx) => {
+              const p = playerMap.get(id);
+              const cls = id === st.mutedSpeakerId ? "muted" : idx === st.currentSpeakerIndex ? "active" : idx < st.currentSpeakerIndex ? "done" : "";
+              return `<span class="queue-chip ${cls}">${idx + 1}. ${escapeHtml(p?.avatar || "")} ${escapeHtml(p?.name || "")}</span>`;
+            }).join("")}
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button type="button" id="btn-host-pause" class="btn btn-yellow" style="flex:1;">${st.timerPaused ? "▶️ 繼續計時" : "⏸️ 暫停計時"}</button>
+            <button type="button" id="btn-host-next-spk" class="btn btn-cobalt btn-lg" style="flex:2;">
+              ${st.currentSpeakerIndex + 1 < st.speakerIds.length ? "⏭️ 下一位講者" : "🗳️ 發言完畢，進入投票！"}
+            </button>
+          </div>
+        `;
+        document.getElementById("btn-host-pause").addEventListener("click", () => sendMsg({ type: "TOGGLE_PAUSE" }));
+        document.getElementById("btn-host-next-spk").addEventListener("click", () => sendMsg({ type: "NEXT_PHASE" }));
+        return;
+      }
+
+      if (st.phase === "VOTING") {
+        const pct = st.totalThinkers > 0 ? Math.round((st.votedCount / st.totalThinkers) * 100) : 0;
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-coral">第 ${st.round} / ${st.totalRounds} 局・全民投票</span>
+            ${timerHtml}
+          </div>
+          <div class="term-showcase" style="padding:14px 18px; margin:8px 0 14px;">
+            <div style="font-weight:900;">題目：${escapeHtml(st.question?.term || "")}</div>
+            <div style="font-size:1.45rem; font-weight:900; margin-top:4px;">🕵️ 諗樣陪審團請用手機投票：邊個先係真老實人？</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-weight:900;">
+            <span>投票進度</span>
+            <span class="tabular">${st.votedCount} / ${st.totalThinkers} 位已投票（${pct}%）</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="speaker-queue" style="margin:18px 0;">
+            ${st.speakerIds.map((id, idx) => {
+              const p = playerMap.get(id);
+              return `<span class="queue-chip" style="font-size:1.05rem; padding:10px 16px;">${idx + 1}號 ${escapeHtml(p?.avatar || "")} ${escapeHtml(p?.name || "")}</span>`;
+            }).join("")}
+          </div>
+          <button type="button" id="btn-host-reveal" class="btn btn-mint btn-lg btn-block">🔓 立即揭曉真相與計分！</button>
+        `;
+        document.getElementById("btn-host-reveal").addEventListener("click", () => sendMsg({ type: "NEXT_PHASE" }));
+        return;
+      }
+
+      if (st.phase === "REVEAL" && st.reveal) {
+        const rev = st.reveal;
+        const votesByTarget = {};
+        for (const [vid, tid] of Object.entries(rev.votes || {})) {
+          if (!votesByTarget[tid]) votesByTarget[tid] = [];
+          const vp = playerMap.get(vid);
+          if (vp) votesByTarget[tid].push(vp.name);
+        }
+        const isLast = st.round >= st.totalRounds;
+        stage.innerHTML = `
+          <div class="stage-header">
+            <span class="sticker sticker-mint">第 ${st.round} / ${st.totalRounds} 局・真相大白</span>
+            <span class="sticker">估中：${rev.realupperVoteCount} / ${rev.totalVotes} 票</span>
+          </div>
+          <div class="truth-box">
+            <span class="sticker">📖 官方真實答案：${escapeHtml(st.question?.term || "")}</span>
+            <p>${escapeHtml(rev.answer)}</p>
+          </div>
+          <div class="reveal-grid">
+            ${st.speakerIds.map((sid) => {
+              const p = playerMap.get(sid);
+              const isReal = sid === rev.realupperId;
+              const voters = votesByTarget[sid] || [];
+              const delta = rev.scoreDeltas?.[sid] || 0;
+              return `
+                <div class="reveal-card ${isReal ? "real" : ""}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                    <span class="sticker ${isReal ? "sticker-mint" : "sticker-coral"}" style="font-size:0.78rem;">
+                      ${isReal ? "😇 真・老實人" : "🤡 9upper 吹水王"}
+                    </span>
+                    ${delta > 0 ? `<span class="delta-badge tabular">+${delta} 分</span>` : ""}
+                  </div>
+                  <div style="font-size:1.2rem; font-weight:900; margin-bottom:4px;">${escapeHtml(p?.avatar || "")} ${escapeHtml(p?.name || "")}</div>
+                  <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+                    ${voters.length > 0 ? `獲投（${voters.length}票）：${escapeHtml(voters.join("、"))}` : "無人投票"}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <button type="button" id="btn-host-next" class="btn btn-yellow btn-lg btn-block">
+            ${isLast ? "🏆 查看最終頒獎台！" : `➡️ 進入第 ${st.round + 1} 局`}
+          </button>
+        `;
+        document.getElementById("btn-host-next").addEventListener("click", () => sendMsg({ type: "NEXT_PHASE" }));
+        return;
+      }
+
+      if (st.phase === "SETTLEMENT") {
+        const top3 = st.players.slice(0, 3);
+        const medals = ["🥇 冠軍", "🥈 亞軍", "🥉 季軍"];
+        stage.innerHTML = `
+          <div class="checkered-banner"></div>
+          <div style="text-align:center; margin-bottom:14px;">
+            <span class="sticker sticker-coral">全場大結局</span>
+            <h2 style="font-size:2.1rem; font-weight:900; margin:8px 0 0;">🏆 9upper 吹水大王頒獎台</h2>
+          </div>
+          <div class="podium-grid">
+            ${top3.map((p, idx) => `
+              <div class="podium-card rank-${idx + 1}">
+                <div style="font-weight:900; font-size:1.05rem;">${medals[idx]}</div>
+                <div style="font-size:3rem; margin:6px 0;">${escapeHtml(p.avatar)}</div>
+                <div style="font-size:1.3rem; font-weight:900;">${escapeHtml(p.name)}</div>
+                <div class="lb-score tabular" style="display:inline-block; margin-top:8px; font-size:1.1rem;">${p.score} 分</div>
+              </div>
+            `).join("")}
+          </div>
+          ${Array.isArray(st.awards) ? `
+            <div class="reveal-grid" style="margin-bottom:18px;">
+              ${st.awards.map((a) => `
+                <div class="card" style="padding:14px; background:#FFFDF0;">
+                  <div style="font-weight:900; font-size:0.95rem;">${escapeHtml(a.title)}</div>
+                  <div style="font-size:1.25rem; font-weight:900; margin:6px 0 2px;">${escapeHtml(a.player?.avatar || "")} ${escapeHtml(a.player?.name || "")}</div>
+                  <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">${escapeHtml(a.stat)}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          <button type="button" id="btn-host-again" class="btn btn-mint btn-lg btn-block">🔄 再玩一局（保留全部團友）</button>
+        `;
+        document.getElementById("btn-host-again").addEventListener("click", () => sendMsg({ type: "RESET_GAME" }));
+      }
+    }
+
+    function renderPlayerView(st) {
+      const stage = document.getElementById("player-stage");
+      const myPid = App.isDemo ? App.demoPerspective : App.playerId;
+      const me = st.players.find((p) => p.id === myPid);
+      const playerMap = new Map(st.players.map((p) => [p.id, p]));
+
+      document.getElementById("player-my-avatar").textContent = me ? me.avatar : App.playerAvatar;
+      document.getElementById("player-my-name").textContent = me ? me.name : App.playerName;
+      document.getElementById("player-my-score").textContent = me ? String(me.score) : "0";
+
+      if (st.phase === "LOBBY") {
+        stage.innerHTML = `
+          <div class="card" style="text-align:center; padding:28px 20px;">
+            <div style="font-size:3.2rem; margin-bottom:8px;">🎉</div>
+            <h2 style="margin:0 0 8px; font-weight:900;">已成功進入房間 ${escapeHtml(st.roomCode)}</h2>
+            <p style="margin:0; font-weight:700; color:var(--text-muted);">目前有 ${st.players.length} 位團友喺大廳，等主持撳開波！</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (st.phase === "ROUND_INTRO" || st.phase === "SECRET_BRIEF" || st.phase === "SPEAKING") {
+        const activeSpk = st.activeSpeakerId ? playerMap.get(st.activeSpeakerId) : null;
+        const role = st.myRole;
+        let roleCardHtml = "";
+
+        if (role === "REALUPPER") {
+          roleCardHtml = `
+            <div class="role-card role-realupper">
+              <span class="sticker sticker-mint">第 ${st.round} 局・秘密身份</span>
+              <h2 style="margin:10px 0 4px; font-weight:900; font-size:1.5rem;">😇 你係「老實人」！</h2>
+              <p style="margin:0; font-weight:700;">只有你知真答案！用自己說話自然咁解釋，等諗樣投你一票！</p>
+              <div id="secret-shield-box" class="secret-shield ${App.secretShieldOpen ? "revealed" : ""}" role="button" tabindex="0">
+                ${App.secretShieldOpen
+                  ? `<div><div style="font-size:0.82rem; color:#15803D; margin-bottom:4px;">📖 真實答案（再撳一下遮返）</div><div>${escapeHtml(st.secretAnswer || "")}</div></div>`
+                  : `<div style="font-size:1.8rem;">👁️</div><div>點擊偷睇真實答案（防隔籬望到）</div>`}
+              </div>
+            </div>
+          `;
+        } else if (role === "BLUFFER") {
+          roleCardHtml = `
+            <div class="role-card role-bluffer">
+              <span class="sticker sticker-coral">第 ${st.round} 局・秘密身份</span>
+              <h2 style="margin:10px 0 6px; font-weight:900; font-size:1.5rem;">🤡 你係「9upper 吹水王」！</h2>
+              <p style="margin:0 0 10px; font-weight:700;">你完全唔知答案，但要講到好似自己查過百科全書咁！</p>
+              <div class="card" style="padding:12px; box-shadow:none; background:#FFFFFF;">
+                <strong>💡 吹水錦囊：</strong>
+                <ul style="margin:6px 0 0; padding-left:18px; font-size:0.9rem; font-weight:700;">
+                  <li>加個似層層嘅年份或國家（例如「1924 年法國…」）</li>
+                  <li>話「之前睇過一條紀錄片講過…」</li>
+                  <li>語氣越淡定，諗樣越容易信你！</li>
+                </ul>
+              </div>
+            </div>
+          `;
+        } else {
+          const canMute = st.phase === "SPEAKING" && st.isChiefThinker && !st.muteUsed;
+          roleCardHtml = `
+            <div class="role-card role-thinker">
+              <span class="sticker sticker-cobalt">第 ${st.round} 局・陪審團</span>
+              <h2 style="margin:10px 0 6px; font-weight:900; font-size:1.5rem;">🕵️ 你係「諗樣」！</h2>
+              <p style="margin:0; font-weight:700;">留心聽各位代表點吹，陣間投票揀出真正嘅「老實人」！</p>
+              ${st.isChiefThinker ? `
+                <button type="button" id="btn-player-mute" class="btn btn-block mute-slam-btn" ${canMute ? "" : "disabled"}>
+                  ${st.muteUsed ? "🤐 本局禁言卡已用完" : st.phase === "SPEAKING" ? "🤐 咪吹水！截停佢發言（1次）" : "🤐 你持有禁言卡（發言階段可用）"}
+                </button>
+              ` : ""}
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div class="term-showcase" style="padding:14px; margin:0 0 14px;">
+            <span class="sticker sticker-coral">${escapeHtml(st.question?.category || "")}</span>
+            <div class="term-text" style="font-size:1.85rem;">${escapeHtml(st.question?.term || "")}</div>
+          </div>
+          ${roleCardHtml}
+          <div class="card" style="padding:14px; text-align:center; font-weight:900;">
+            ${st.phase === "SPEAKING" && activeSpk
+              ? `🎤 現正發言：${escapeHtml(activeSpk.avatar)} ${escapeHtml(activeSpk.name)} ${activeSpk.id === myPid ? "（輪到你喇！）" : ""}`
+              : st.phase === "SECRET_BRIEF"
+                ? "🔒 密傳準備時間，快啲記低重點！"
+                : "📢 等主持宣布開始..."}
+          </div>
+        `;
+
+        const shield = document.getElementById("secret-shield-box");
+        if (shield) {
+          const toggleShield = () => {
+            App.secretShieldOpen = !App.secretShieldOpen;
+            renderPlayerView(App.state);
+          };
+          shield.addEventListener("click", toggleShield);
+          shield.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleShield(); } });
+        }
+        const muteBtn = document.getElementById("btn-player-mute");
+        if (muteBtn) {
+          muteBtn.addEventListener("click", () => sendMsg({ type: "MUTE_SPEAKER" }));
+        }
+        return;
+      }
+
+      if (st.phase === "VOTING") {
+        if (st.myRole !== "THINKER") {
+          stage.innerHTML = `
+            <div class="card" style="text-align:center; padding:26px 18px;">
+              <div style="font-size:3rem;">🤫</div>
+              <h2 style="margin:8px 0; font-weight:900;">諗樣陪審團投票中！</h2>
+              <p style="margin:0; font-weight:700; color:var(--text-muted);">保持專業微笑，睇下你呃到幾多票！（已投票：${st.votedCount}/${st.totalThinkers}）</p>
+            </div>
+          `;
+          return;
+        }
+        if (st.hasVoted) {
+          const picked = playerMap.get(st.myVoteTarget);
+          stage.innerHTML = `
+            <div class="card" style="text-align:center; padding:26px 18px; background:#DCFCE7;">
+              <div style="font-size:3rem;">✅</div>
+              <h2 style="margin:8px 0; font-weight:900;">已鎖定投票！</h2>
+              <p style="margin:0; font-weight:900; font-size:1.1rem;">你投咗畀：${escapeHtml(picked ? `${picked.avatar} ${picked.name}` : "")}</p>
+              <p style="margin:8px 0 0; font-weight:700; color:var(--text-muted);">等待其他諗樣完成投票（${st.votedCount}/${st.totalThinkers}）...</p>
+            </div>
+          `;
+          return;
+        }
+        stage.innerHTML = `
+          <div class="card">
+            <span class="sticker sticker-coral">投票時間</span>
+            <h2 style="margin:10px 0 4px; font-weight:900;">🗳️ 邊位講嘅先係真話？</h2>
+            <p style="margin:0 0 10px; font-weight:700; color:var(--text-muted);">題目：${escapeHtml(st.question?.term || "")}</p>
+            <div class="vote-grid">
+              ${st.speakerIds.map((sid, idx) => {
+                const p = playerMap.get(sid);
+                return `<button type="button" class="btn btn-yellow vote-btn" data-vote-target="${escapeHtml(sid)}">
+                  <span>${idx + 1}號 ${escapeHtml(p?.avatar || "")} ${escapeHtml(p?.name || "")}</span>
+                  <span>投佢 👉</span>
+                </button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll("[data-vote-target]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            SFX.vote();
+            sendMsg({ type: "CAST_VOTE", targetId: btn.getAttribute("data-vote-target") });
+          });
+        });
+        return;
+      }
+
+      if (st.phase === "REVEAL" && st.reveal) {
+        const myDelta = st.reveal.scoreDeltas?.[myPid] || 0;
+        const realP = playerMap.get(st.reveal.realupperId);
+        stage.innerHTML = `
+          <div class="truth-box">
+            <span class="sticker">📖 真實答案：${escapeHtml(st.question?.term || "")}</span>
+            <p style="font-size:1.05rem;">${escapeHtml(st.reveal.answer)}</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-weight:900; font-size:1.1rem;">真・老實人係：${escapeHtml(realP ? `${realP.avatar} ${realP.name}` : "")}</div>
+            <div style="font-size:2rem; font-weight:900; margin:10px 0; color:${myDelta > 0 ? "#15803D" : "#404040"};">
+              本局得分：${myDelta > 0 ? `+${myDelta} 分 🎉` : "+0 分"}
+            </div>
+            <p style="margin:0; font-weight:700; color:var(--text-muted);">望向大螢幕等主持開下一局！</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (st.phase === "SETTLEMENT") {
+        const rank = st.players.findIndex((p) => p.id === myPid) + 1;
+        stage.innerHTML = `
+          <div class="card" style="text-align:center; padding:28px 20px; background:var(--accent-yellow);">
+            <div style="font-size:3.4rem;">🏆</div>
+            <h2 style="margin:8px 0; font-weight:900;">遊戲圓滿結束！</h2>
+            <div style="font-size:1.4rem; font-weight:900;">你嘅最終排名：第 ${rank || "-"} 名（${me ? me.score : 0} 分）</div>
+            <p style="margin:10px 0 0; font-weight:700;">望向大螢幕睇頒獎台同趣味獎項！</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderHostOverrideControls(st) {
+      const container = document.getElementById("host-player-controls");
+      if (!container || !st) return;
+      if (st.players.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-weight:700;">暫時未有團友入房。</p>`;
+        return;
+      }
+      container.innerHTML = st.players.map((p) => `
+        <div class="host-control-row">
+          <span style="font-weight:900;">${escapeHtml(p.avatar)} ${escapeHtml(p.name)}（<span class="tabular">${p.score}</span> 分）</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn mini-btn btn-mint" data-adj="${escapeHtml(p.id)}" data-delta="1">+1</button>
+            <button type="button" class="btn mini-btn btn-yellow" data-adj="${escapeHtml(p.id)}" data-delta="-1">-1</button>
+            <button type="button" class="btn mini-btn btn-coral" data-remove="${escapeHtml(p.id)}">移出</button>
+          </div>
+        </div>
+      `).join("");
+      container.querySelectorAll("[data-adj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sendMsg({ type: "ADJUST_SCORE", playerId: btn.getAttribute("data-adj"), delta: Number(btn.getAttribute("data-delta")) });
+        });
+      });
+      container.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sendMsg({ type: "REMOVE_PLAYER", playerId: btn.getAttribute("data-remove") });
+        });
+      });
+    }
+
+    function createDemoEngine() {
+      const names = ["阿明", "Wing", "嘉豪", "阿欣", "志偉", "美玲", "家朗", "詩敏"];
+      const avatars = ["🦊", "🐻", "🐸", "🦁", "🐼", "🐵", "🐯", "🦄"];
+      const players = names.map((name, i) => ({
+        id: `DEMO_${i + 1}`,
+        name,
+        avatar: avatars[i],
+        connected: true,
+        score: 0,
+        timesSpoken: 0,
+        timesRealupper: 0,
+        timesChiefThinker: 0,
+        bluffVotesEarned: 0,
+        correctGuesses: 0,
+        realupperHits: 0
+      }));
+      const eng = {
+        roomCode: "DEMO",
+        phase: "LOBBY",
+        round: 0,
+        config: { ...GAME_CONFIG },
+        deck: App.localDeck.map((q) => ({ ...q })),
+        available: [],
+        players,
+        currentQuestion: null,
+        speakerIds: [],
+        thinkerIds: [],
+        realupperId: null,
+        chiefThinkerId: null,
+        currentSpeakerIndex: 0,
+        muteUsed: false,
+        muteUsedBy: null,
+        mutedSpeakerId: null,
+        votes: {},
+        lastReveal: null,
+        phaseEndsAt: 0,
+        timerPaused: false,
+        pausedRemainingMs: 0,
+        lastEvent: null,
+        shuffle(arr) {
+          const c = [...arr];
+          for (let i = c.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [c[i], c[j]] = [c[j], c[i]];
+          }
+          return c;
+        },
+        emit() {
+          const persp = App.demoPerspective;
+          const isRev = this.phase === "REVEAL" || this.phase === "SETTLEMENT";
+          let myRole = null, secretAnswer = null, isChiefThinker = false, hasVoted = false, myVoteTarget = null;
+          if (persp !== "host") {
+            if (this.speakerIds.includes(persp)) {
+              myRole = persp === this.realupperId ? "REALUPPER" : "BLUFFER";
+              if (myRole === "REALUPPER" && this.currentQuestion) secretAnswer = this.currentQuestion.answer;
+            } else if (this.thinkerIds.includes(persp)) {
+              myRole = "THINKER";
+              isChiefThinker = persp === this.chiefThinkerId;
+              hasVoted = Boolean(this.votes[persp]);
+              myVoteTarget = this.votes[persp] || null;
+            }
+          }
+          const sorted = [...this.players].sort((a, b) => b.score - a.score || (b.bluffVotesEarned + b.correctGuesses) - (a.bluffVotesEarned + a.correctGuesses));
+          const awards = this.phase === "SETTLEMENT" ? [
+            { title: "🏆 全場吹水大王", player: [...sorted].sort((a, b) => b.bluffVotesEarned - a.bluffVotesEarned)[0], stat: `呃到 ${[...sorted].sort((a, b) => b.bluffVotesEarned - a.bluffVotesEarned)[0].bluffVotesEarned} 票` },
+            { title: "🔍 最強真話雷達", player: [...sorted].sort((a, b) => b.correctGuesses - a.correctGuesses)[0], stat: `估中 ${[...sorted].sort((a, b) => b.correctGuesses - a.correctGuesses)[0].correctGuesses} 次` },
+            { title: "😇 最可信老實人", player: [...sorted].sort((a, b) => b.realupperHits - a.realupperHits)[0], stat: `獲信 ${[...sorted].sort((a, b) => b.realupperHits - a.realupperHits)[0].realupperHits} 票` }
+          ] : null;
+          handleServerMessage({
+            type: "STATE",
+            roomCode: "DEMO",
+            phase: this.phase,
+            round: this.round,
+            totalRounds: this.config.totalRounds,
+            config: { ...this.config },
+            deckCount: this.deck.length,
+            players: sorted,
+            question: this.currentQuestion ? { id: this.currentQuestion.id, category: this.currentQuestion.category, term: this.currentQuestion.term } : null,
+            speakerIds: [...this.speakerIds],
+            thinkerIds: [...this.thinkerIds],
+            chiefThinkerId: this.chiefThinkerId,
+            currentSpeakerIndex: this.currentSpeakerIndex,
+            activeSpeakerId: this.phase === "SPEAKING" ? this.speakerIds[this.currentSpeakerIndex] : null,
+            muteUsed: this.muteUsed,
+            muteUsedBy: this.muteUsedBy,
+            mutedSpeakerId: this.mutedSpeakerId,
+            votedCount: Object.keys(this.votes).length,
+            totalThinkers: this.thinkerIds.length,
+            votedThinkerIds: Object.keys(this.votes),
+            phaseEndsAt: this.phaseEndsAt,
+            timerPaused: this.timerPaused,
+            pausedRemainingMs: this.pausedRemainingMs,
+            serverNow: Date.now(),
+            myRole,
+            secretAnswer,
+            isChiefThinker,
+            hasVoted,
+            myVoteTarget,
+            reveal: isRev ? this.lastReveal : null,
+            awards,
+            lastEvent: this.lastEvent
+          });
+        },
+        startRound() {
+          if (this.round >= this.config.totalRounds) { this.phase = "SETTLEMENT"; this.phaseEndsAt = 0; this.emit(); return; }
+          this.round += 1;
+          if (this.available.length === 0) this.available = this.shuffle(this.deck);
+          this.currentQuestion = this.available.splice(0, 1)[0];
+          const sc = Math.min(this.config.maxSpeakersPerRound, this.players.length - 2);
+          const ranked = this.shuffle(this.players).sort((a, b) => a.timesSpoken - b.timesSpoken);
+          const spks = ranked.slice(0, sc);
+          const thks = ranked.slice(sc);
+          spks.forEach((p) => p.timesSpoken += 1);
+          this.speakerIds = this.shuffle(spks).map((p) => p.id);
+          this.thinkerIds = thks.map((p) => p.id);
+          this.realupperId = this.shuffle(spks).sort((a, b) => a.timesRealupper - b.timesRealupper)[0].id;
+          this.players.find((p) => p.id === this.realupperId).timesRealupper += 1;
+          this.chiefThinkerId = this.shuffle(thks).sort((a, b) => a.timesChiefThinker - b.timesChiefThinker)[0].id;
+          this.players.find((p) => p.id === this.chiefThinkerId).timesChiefThinker += 1;
+          this.currentSpeakerIndex = 0;
+          this.muteUsed = false; this.muteUsedBy = null; this.mutedSpeakerId = null;
+          this.votes = {}; this.lastReveal = null; this.phase = "ROUND_INTRO"; this.phaseEndsAt = 0;
+          this.emit();
+        },
+        revealNow() {
+          const deltas = {};
+          this.players.forEach((p) => deltas[p.id] = 0);
+          this.thinkerIds.forEach((tid) => {
+            if (!this.votes[tid]) {
+              this.votes[tid] = this.speakerIds[Math.floor(Math.random() * this.speakerIds.length)];
+            }
+          });
+          let realHits = 0;
+          const totalVotes = Object.keys(this.votes).length;
+          for (const [vid, tid] of Object.entries(this.votes)) {
+            const v = this.players.find((p) => p.id === vid);
+            const t = this.players.find((p) => p.id === tid);
+            if (tid === this.realupperId) {
+              realHits++;
+              if (v) { v.score += this.config.scoreThinkerHit; v.correctGuesses++; deltas[vid] += this.config.scoreThinkerHit; }
+            } else if (t) {
+              t.score += this.config.scoreBlufferPerVote; t.bluffVotesEarned++; deltas[tid] += this.config.scoreBlufferPerVote;
+            }
+          }
+          const rp = this.players.find((p) => p.id === this.realupperId);
+          if (rp && realHits > 0) {
+            const bonus = this.config.scoreRealupperHit + (totalVotes >= 2 && realHits > totalVotes / 2 ? this.config.scoreRealupperMajorityBonus : 0);
+            rp.score += bonus; rp.realupperHits += realHits; deltas[this.realupperId] += bonus;
+          }
+          this.lastReveal = {
+            answer: this.currentQuestion.answer,
+            realupperId: this.realupperId,
+            realupperVoteCount: realHits,
+            totalVotes,
+            votes: { ...this.votes },
+            scoreDeltas: deltas
+          };
+          this.phase = "REVEAL"; this.phaseEndsAt = 0;
+          this.emit();
+        },
+        handleAction(msg) {
+          switch (msg.type) {
+            case "START_GAME":
+              this.round = 0;
+              this.players.forEach((p) => { p.score = 0; p.timesSpoken = 0; p.bluffVotesEarned = 0; p.correctGuesses = 0; p.realupperHits = 0; });
+              this.available = this.shuffle(this.deck);
+              this.startRound();
+              return;
+            case "NEXT_PHASE":
+              if (this.phase === "ROUND_INTRO") { this.phase = "SECRET_BRIEF"; this.phaseEndsAt = Date.now() + this.config.readAnswerSec * 1000; this.emit(); }
+              else if (this.phase === "SECRET_BRIEF") { this.phase = "SPEAKING"; this.currentSpeakerIndex = 0; this.phaseEndsAt = Date.now() + this.config.speakTimeSec * 1000; this.emit(); }
+              else if (this.phase === "SPEAKING") {
+                if (this.currentSpeakerIndex + 1 < this.speakerIds.length) { this.currentSpeakerIndex++; this.phaseEndsAt = Date.now() + this.config.speakTimeSec * 1000; this.emit(); }
+                else { this.phase = "VOTING"; this.phaseEndsAt = Date.now() + this.config.voteTimeSec * 1000; this.emit(); }
+              }
+              else if (this.phase === "VOTING") this.revealNow();
+              else if (this.phase === "REVEAL") this.startRound();
+              return;
+            case "TOGGLE_PAUSE":
+              if (!this.timerPaused && this.phaseEndsAt) { this.pausedRemainingMs = Math.max(0, this.phaseEndsAt - Date.now()); this.timerPaused = true; this.phaseEndsAt = 0; }
+              else if (this.timerPaused) { this.timerPaused = false; this.phaseEndsAt = Date.now() + this.pausedRemainingMs; }
+              this.emit();
+              return;
+            case "MUTE_SPEAKER":
+              if (this.phase !== "SPEAKING" || this.muteUsed) { showToast("目前無法使用禁言卡", true); return; }
+              this.muteUsed = true;
+              const target = this.players.find((p) => p.id === this.speakerIds[this.currentSpeakerIndex]);
+              this.muteUsedBy = App.demoPerspective === "host" ? "主持" : (this.players.find((p) => p.id === App.demoPerspective)?.name || "主審");
+              this.mutedSpeakerId = target?.id || null;
+              this.lastEvent = { type: "MUTE_SLAM", mutedSpeakerName: target?.name || "講者", byName: this.muteUsedBy, ts: Date.now() };
+              this.handleAction({ type: "NEXT_PHASE" });
+              return;
+            case "CAST_VOTE":
+              if (this.phase === "VOTING" && App.demoPerspective !== "host") {
+                this.votes[App.demoPerspective] = msg.targetId;
+                this.revealNow();
+              }
+              return;
+            case "ADJUST_SCORE": {
+              const p = this.players.find((x) => x.id === msg.playerId);
+              if (p) p.score = Math.max(0, p.score + Number(msg.delta || 0));
+              this.emit();
+              return;
+            }
+            case "REMOVE_PLAYER": {
+              const pid = msg.playerId;
+              this.players = this.players.filter((x) => x.id !== pid);
+              this.speakerIds = this.speakerIds.filter((id) => id !== pid);
+              this.thinkerIds = this.thinkerIds.filter((id) => id !== pid);
+              delete this.votes[pid];
+              if (App.demoPerspective === pid) App.demoPerspective = "host";
+              if (this.realupperId === pid) this.realupperId = this.speakerIds[0] || null;
+              if (this.chiefThinkerId === pid) this.chiefThinkerId = this.thinkerIds[0] || null;
+              if (this.phase === "SPEAKING" && this.currentSpeakerIndex >= this.speakerIds.length) {
+                this.phase = "VOTING"; this.phaseEndsAt = Date.now() + this.config.voteTimeSec * 1000;
+              }
+              this.emit();
+              return;
+            }
+            case "UPDATE_CONFIG":
+              Object.assign(this.config, msg.config || {});
+              this.emit();
+              return;
+            case "UPDATE_DECK":
+              if (Array.isArray(msg.deck) && msg.deck.length > 0) {
+                this.deck = msg.deck;
+                this.available = this.shuffle(this.deck);
+                App.localDeck = msg.deck;
+                showToast(`模擬模式題庫已更新（${msg.deck.length} 題）`);
+                this.emit();
+              }
+              return;
+            case "JUMP_SETTLEMENT":
+              this.phase = "SETTLEMENT"; this.phaseEndsAt = 0; this.emit();
+              return;
+            case "RESET_GAME":
+              this.phase = "LOBBY"; this.round = 0; this.phaseEndsAt = 0; this.emit();
+              return;
+          }
+        }
+      };
+      return eng;
+    }
+
+    function renderDemoBar() {
+      const tabs = document.getElementById("demo-bar-tabs");
+      if (!tabs || !App.demoEngine) return;
+      const eng = App.demoEngine;
+      const items = [{ id: "host", label: "🎬 投影大螢幕" }];
+      if (eng.realupperId) items.push({ id: eng.realupperId, label: "😇 老實人手機" });
+      if (eng.speakerIds && eng.speakerIds.length > 0) {
+        const bluffer = eng.speakerIds.find((id) => id !== eng.realupperId);
+        if (bluffer) items.push({ id: bluffer, label: "🤡 9upper手機" });
+      }
+      if (eng.chiefThinkerId) items.push({ id: eng.chiefThinkerId, label: "🤐 主審諗樣手機" });
+      tabs.innerHTML = items.map((it) => `
+        <button type="button" class="demo-tab ${App.demoPerspective === it.id ? "active" : ""}" data-demo-view="${escapeHtml(it.id)}">${escapeHtml(it.label)}</button>
+      `).join("");
+      tabs.querySelectorAll("[data-demo-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          App.demoPerspective = btn.getAttribute("data-demo-view");
+          App.secretShieldOpen = false;
+          App.demoEngine.emit();
+        });
+      });
+    }
+
+    function returnToLanding() {
+      closeSocket();
+      App.mode = "landing";
+      App.isDemo = false;
+      App.demoEngine = null;
+      App.state = null;
+      safeStorage.remove("nineupper_session");
+      renderApp();
+    }
+
+    function initDialogs() {
+      const dialogs = document.querySelectorAll("dialog");
+      dialogs.forEach((d) => {
+        d.addEventListener("close", () => { d.returnValue = ""; });
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener("pointerup", (e) => {
+            if (pressedOutside && outside(e, dialog)) dialog.close();
+          });
+        });
+      }
+    }
+
+    function init() {
+      initDialogs();
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      if (urlRoom) {
+        document.getElementById("input-join-room").value = urlRoom;
+        document.getElementById("input-join-name").focus();
+      }
+
+      document.getElementById("btn-create-host").addEventListener("click", () => {
+        SFX.pop();
+        const custom = document.getElementById("input-host-room").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+        const code = custom || genRoomCode();
+        connectWebSocket("host", code);
+      });
+
+      document.getElementById("btn-join-player").addEventListener("click", () => {
+        SFX.pop();
+        const code = document.getElementById("input-join-room").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+        const name = document.getElementById("input-join-name").value.trim().slice(0, 16);
+        if (!code) { showToast("請輸入 4 碼房號", true); return; }
+        if (!name) { showToast("請輸入你嘅暱稱", true); return; }
+        App.playerName = name;
+        connectWebSocket("player", code);
+      });
+
+      document.getElementById("btn-start-demo").addEventListener("click", () => {
+        SFX.pop();
+        App.isDemo = true;
+        App.mode = "host";
+        App.roomCode = "DEMO";
+        App.demoPerspective = "host";
+        App.demoEngine = createDemoEngine();
+        App.demoEngine.emit();
+        showToast("已進入 8 人大團契單機模擬模式！");
+      });
+
+      document.getElementById("btn-qr").addEventListener("click", () => {
+        const url = getJoinUrl();
+        document.getElementById("modal-qr-code").textContent = App.roomCode || "尚未開房";
+        document.getElementById("modal-qr-url").textContent = url;
+        renderQrInto(document.getElementById("modal-qr-canvas"), url);
+        document.getElementById("modal-qr").showModal();
+      });
+
+      document.getElementById("btn-copy-link").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(getJoinUrl());
+          showToast("已複製入房連結！");
+        } catch (_e) {
+          showToast("請手動複製網址列連結", true);
+        }
+      });
+
+      document.getElementById("btn-rules").addEventListener("click", () => {
+        document.getElementById("modal-rules").showModal();
+      });
+
+      document.getElementById("btn-settings").addEventListener("click", () => {
+        const cfg = App.state?.config || GAME_CONFIG;
+        document.getElementById("cfg-rounds").value = cfg.totalRounds;
+        document.getElementById("cfg-speakers").value = cfg.maxSpeakersPerRound;
+        document.getElementById("cfg-read").value = cfg.readAnswerSec;
+        document.getElementById("cfg-speak").value = cfg.speakTimeSec;
+        document.getElementById("cfg-vote").value = cfg.voteTimeSec;
+        document.getElementById("cfg-deck-count").textContent = String(App.localDeck.length);
+        document.getElementById("deck-json-editor").value = JSON.stringify(App.localDeck, null, 2);
+        document.getElementById("modal-settings").showModal();
+      });
+
+      document.getElementById("btn-host").addEventListener("click", () => {
+        if (App.mode === "landing") { showToast("請先開房或啟動模擬模式", true); return; }
+        renderHostOverrideControls(App.state);
+        document.getElementById("modal-host").showModal();
+      });
+
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        if (App.mode === "landing") return;
+        if (App.mode === "host" || App.isDemo) {
+          sendMsg({ type: "RESET_GAME" });
+          showToast("已重開回到大廳");
+        } else {
+          returnToLanding();
+        }
+      });
+
+      const dropzone = document.getElementById("deck-dropzone");
+      const editor = document.getElementById("deck-json-editor");
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          editor.value = String(reader.result || "");
+          showToast("已載入 JSON 檔案，請按「儲存設定與題庫」套用");
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-export-deck").addEventListener("click", () => {
+        const blob = new Blob([editor.value], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "nine-upper-deck.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById("btn-reset-deck").addEventListener("click", () => {
+        App.localDeck = BUILTIN_DECK.map((q) => ({ ...q }));
+        editor.value = JSON.stringify(App.localDeck, null, 2);
+        document.getElementById("cfg-deck-count").textContent = String(App.localDeck.length);
+        showToast("已還原內置 45 題");
+      });
+
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        let parsedDeck = null;
+        try {
+          parsedDeck = JSON.parse(editor.value);
+          if (!Array.isArray(parsedDeck) || parsedDeck.length === 0) throw new Error("empty");
+        } catch (_e) {
+          showToast("JSON 題庫格式錯誤，請檢查引號與括號！", true);
+          return;
+        }
+        const newCfg = {
+          totalRounds: Number(document.getElementById("cfg-rounds").value),
+          maxSpeakersPerRound: Number(document.getElementById("cfg-speakers").value),
+          readAnswerSec: Number(document.getElementById("cfg-read").value),
+          speakTimeSec: Number(document.getElementById("cfg-speak").value),
+          voteTimeSec: Number(document.getElementById("cfg-vote").value)
+        };
+        App.localDeck = parsedDeck;
+        if (App.mode !== "landing") {
+          sendMsg({ type: "UPDATE_CONFIG", config: newCfg });
+          sendMsg({ type: "UPDATE_DECK", deck: parsedDeck });
+        } else {
+          Object.assign(GAME_CONFIG, newCfg);
+          showToast("設定已暫存，開房後將自動套用");
+        }
+        document.getElementById("modal-settings").close();
+      });
+
+      document.getElementById("host-ctl-pause").addEventListener("click", () => sendMsg({ type: "TOGGLE_PAUSE" }));
+      document.getElementById("host-ctl-next").addEventListener("click", () => {
+        sendMsg({ type: "NEXT_PHASE" });
+        document.getElementById("modal-host").close();
+      });
+      document.getElementById("host-ctl-mute").addEventListener("click", () => {
+        sendMsg({ type: "MUTE_SPEAKER" });
+        document.getElementById("modal-host").close();
+      });
+      document.getElementById("host-ctl-settle").addEventListener("click", () => {
+        sendMsg({ type: "JUMP_SETTLEMENT" });
+        document.getElementById("modal-host").close();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
+        if (document.querySelector("dialog[open]")) return;
+        if (App.mode !== "host" && !App.isDemo) return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          sendMsg({ type: "TOGGLE_PAUSE" });
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          sendMsg({ type: "NEXT_PHASE" });
+        }
+      });
+
+      App.tickTimer = setInterval(() => {
+        if (!App.state || (!App.state.phaseEndsAt && !App.state.timerPaused)) return;
+        const box = document.getElementById("live-timer-box");
+        if (!box) return;
+        const rem = getRemainingSec(App.state);
+        box.textContent = App.state.timerPaused ? "⏱️ 已暫停" : `⏱️ ${rem}s`;
+        box.classList.toggle("urgent", rem <= 5 && !App.state.timerPaused);
+        if (rem > 0 && rem <= 3 && !App.state.timerPaused && Date.now() % 1000 < 260) {
+          SFX.tick();
+        }
+      }, 250);
+    }
+
+    init();
+  </script>
+</body>
+</html>

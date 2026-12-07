@@ -1,0 +1,24 @@
+name = "nine-upper"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+account_id = "db0374b37171e14e52b085a4b4f0d1dc"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[durable_objects]
+bindings = [
+  { name = "NINE_UPPER_ROOM", class_name = "NineUpperRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NineUpperRoom"]
